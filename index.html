@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iyas Ali KC</title>
+<meta name="description" content="Iyas Ali KC, digital marketer: SEO, social media, paid ads, content and analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal site, confident and clear
+   IDEA   a metro map of the customer journey: every brand ride starts at Awareness and ends at Loyalty
+   PICTURE one thick transit line with five stations and a train moving along it
+   COLOUR white, black, line colours red, amber, blue, green; night #0e1116
+   TYPE   Figtree 800 display + Figtree text
+   LAYOUT name across the top, map full width beneath; sections below are stations on the same lines */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f2f3f5);--soft:light-dark(#5b5f66,#a9afb8);--rule:light-dark(#e3e5e8,#262b33);--panel:light-dark(#f4f5f7,#161a21);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a;--black:light-dark(#111111,#f2f3f5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0}
+.lede{color:var(--soft);max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:50%;border:6px solid var(--red);display:block}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--red)}
+.hero{padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(52px,9vw,112px);line-height:.95}
+.role{display:flex;align-items:center;gap:12px;font-size:clamp(20px,2.4vw,26px);font-weight:700;margin-top:18px}
+.role span{display:inline-block;width:44px;height:8px;border-radius:4px;background:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--black);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.solid{background:var(--black);color:var(--bg)}
+.fig{position:relative;height:clamp(300px,34vw,400px);margin-top:clamp(24px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.mapkey{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--soft);font-size:14px;border-top:1px solid var(--rule);padding-top:14px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.svc{position:relative;padding:24px 22px 24px 64px;border-radius:14px;background:var(--panel)}
+.svc::before{content:"";position:absolute;left:22px;top:24px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:7px solid var(--c)}
+.svc p{color:var(--soft);margin-top:8px;font-size:16px}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid var(--c)}
+.work{background:var(--panel)}
+.cases{display:grid;gap:20px;margin-top:36px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;background:var(--bg);border-radius:16px;padding:28px;border-left:10px solid var(--c)}
+.case .tag{font-size:14px;font-weight:700;color:var(--soft);margin-top:10px}
+.case dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0}
+.case dt{font-weight:800;font-size:15px;margin-bottom:4px}
+.case dd{margin:0;color:var(--soft);font-size:16px}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red),var(--amber),var(--blue),var(--green))}
+.steps li{position:relative;padding-top:58px}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--bg);border:9px solid var(--black)}
+.steps p{color:var(--soft);margin-top:8px;font-size:16px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border-radius:10px;background:var(--panel);font-weight:700;font-size:16px;white-space:nowrap}
+.chips span b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.contact{background:#111111;color:#f2f3f5}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.contact h2{font-size:clamp(36px,5.4vw,64px)}
+.contact .lede{color:#b9bec6}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 20px;border-radius:12px;background:#1d2128;text-decoration:none;font-weight:700;border-left:8px solid var(--c)}
+.links a small{font-weight:500;color:#b9bec6;font-size:15px;overflow-wrap:anywhere;text-align:right}
+.links a:hover{background:#262b33}
+.links a:focus-visible{outline:3px solid #4d8bff;outline-offset:3px}
+footer{background:#111111;color:#b9bec6;border-top:1px solid #262b33;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:20px max(5vw,16px)}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.case{grid-template-columns:minmax(0,1fr)}.tools,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero-top{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:600px){.grid3,.case dl{grid-template-columns:minmax(0,1fr)}.fig{height:440px}nav ul{gap:2px 16px;font-size:15px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Iyas Ali KC</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Iyas Ali KC</h1>
+        <p class="role"><span></span>Digital marketer</p>
+      </div>
+      <div>
+        <p class="lede">I help brands get found, get chosen and get chosen again. Search, social, paid ads and content, planned as one journey and measured at every stop.</p>
+        <div class="cta">
+          <a class="btn solid" href="#contact">Let’s work together</a>
+          <a class="btn" href="#work">See my work</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="map" role="img" aria-label="Customer journey map: Awareness, Interest, Consideration, Conversion, Loyalty"><svg id="mapsvg"></svg></div>
+    <div class="mapkey">
+      <span>Every campaign I run follows this line, from the first time someone sees a brand to the day they recommend it.</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What I do, stop by stop</h2>
+    <p class="lede">Each service is a station on the journey. Use one, or ride the whole line.</p>
+    <div class="grid3" id="svcs"></div>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lede">How I approach a brief: the goal, what I built, and where it ran.</p>
+    <div class="cases" id="cases"></div>
+    <p class="note">These are sample projects showing the format. Swap in your real clients, results and links.</p>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>How a project runs</h2>
+    <p class="lede">Four stops, the same every time, so you always know where we are.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="tools" style="padding-top:0">
+  <div class="wrap tools">
+    <div>
+      <h2>Toolkit</h2>
+      <p class="lede">The platforms I plan, run and report with.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Ready to board?</h2>
+      <p class="lede">Tell me about your brand and where you want it to go. I’ll reply with a first plan for the journey.</p>
+    </div>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Iyas Ali KC · Digital marketer</span><span>Contact links above are placeholders until you add your own.</span></div></footer>
+
+<script>
+{
+const stations=[
+  {n:'Awareness',s:'SEO · social reach',c:'var(--red)'},
+  {n:'Interest',s:'Content · reels',c:'var(--amber)'},
+  {n:'Consideration',s:'Retargeting · email',c:'var(--blue)'},
+  {n:'Conversion',s:'Ads · landing pages',c:'var(--green)'},
+  {n:'Loyalty',s:'CRM · community',c:'var(--black)'}
+];
+const svcs=[
+  {t:'Search engine optimisation',d:'Keyword research, on-page fixes and content that ranks, so people find you when they search.',k:['Keywords','On-page','Local SEO'],c:'var(--red)'},
+  {t:'Social media marketing',d:'Content calendars, reels and community management that grow an audience that actually cares.',k:['Instagram','Facebook','LinkedIn'],c:'var(--amber)'},
+  {t:'Paid advertising',d:'Google and Meta campaigns built around a clear cost per lead, tested and tuned every week.',k:['Google Ads','Meta Ads','Retargeting'],c:'var(--green)'},
+  {t:'Content marketing',d:'Blogs, captions and creatives written for the customer, not the algorithm.',k:['Copywriting','Blogs','Creatives'],c:'var(--blue)'},
+  {t:'Email and automation',d:'Welcome flows, newsletters and follow-ups that turn interest into sales on autopilot.',k:['Flows','Newsletters','Segments'],c:'var(--blue)'},
+  {t:'Analytics and reporting',d:'Tracking set up properly and reports in plain words: what worked, what didn’t, what’s next.',k:['GA4','Dashboards','Tag Manager'],c:'var(--black)'}
+];
+const cases=[
+  {t:'Local café launch',tag:'Food and beverage · Social + local SEO',g:'Fill tables in the first three months after opening.',a:'Google Business Profile, a reels-first Instagram plan and a local influencer day.',w:'Instagram, Google Maps, WhatsApp',c:'var(--red)'},
+  {t:'Online clothing store',tag:'E-commerce · Paid ads + email',g:'Sell more from the website without raising ad spend.',a:'Rebuilt Meta campaigns around best sellers, added catalogue retargeting and an abandoned-cart email flow.',w:'Meta Ads, Shopify, email',c:'var(--green)'},
+  {t:'Training institute',tag:'Education · Lead generation',g:'More course enquiries from people ready to enrol.',a:'Search ads on course keywords, a focused landing page and a lead form that routes straight to the counsellors.',w:'Google Ads, landing page, CRM',c:'var(--blue)'}
+];
+const steps=[
+  {t:'Audit',d:'I look at your brand, your competitors and your numbers to find the quickest wins.'},
+  {t:'Plan',d:'A clear strategy: audience, channels, budget and the targets we’ll judge it by.'},
+  {t:'Launch',d:'Campaigns and content go live, with tracking in place from day one.'},
+  {t:'Grow',d:'Weekly tuning and a monthly report, so the budget moves to what works.'}
+];
+const tools=[['Google Ads','var(--green)'],['Meta Ads Manager','var(--blue)'],['Google Analytics 4','var(--amber)'],['Search Console','var(--red)'],['Tag Manager','var(--amber)'],['SEMrush','var(--red)'],['Canva','var(--blue)'],['Mailchimp','var(--amber)'],['WordPress','var(--black)'],['Shopify','var(--green)'],['Meta Business Suite','var(--blue)'],['ChatGPT and Claude','var(--black)']];
+const links=[
+  {n:'Email',v:'hello@iyasali.com',h:'mailto:hello@iyasali.com',c:'var(--red)'},
+  {n:'LinkedIn',v:'linkedin.com/in/iyasalikc',h:'https://www.linkedin.com/',c:'var(--blue)'},
+  {n:'Instagram',v:'@iyasalikc',h:'https://www.instagram.com/',c:'var(--amber)'},
+  {n:'WhatsApp',v:'+91 00000 00000',h:'https://wa.me/',c:'var(--green)'}
+];
+const $=id=>document.getElementById(id);
+$('svcs').innerHTML=svcs.map(s=>`<article class="svc" style="--c:${s.c}"><h3>${s.t}</h3><p>${s.d}</p><ul>${s.k.map(k=>`<li>${k}</li>`).join('')}</ul></article>`).join('');
+$('cases').innerHTML=cases.map(c=>`<article class="case" style="--c:${c.c}"><div><h3>${c.t}</h3><p class="tag">${c.tag}</p></div><dl><div><dt>Goal</dt><dd>${c.g}</dd></div><div><dt>What I did</dt><dd>${c.a}</dd></div><div><dt>Channels</dt><dd>${c.w}</dd></div></dl></article>`).join('');
+$('steps').innerHTML=steps.map(s=>`<li><h3>${s.t}</h3><p>${s.d}</p></li>`).join('');
+$('chips').innerHTML=tools.map(t=>`<span style="--c:${t[1]}"><b></b>${t[0]}</span>`).join('');
+$('links').innerHTML=links.map(l=>`<a href="${l.h}" style="--c:${l.c}" target="_blank" rel="noopener">${l.n}<small>${l.v}</small></a>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+const s=$('mapsvg'),box=$('map');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const n=stations.length,vert=W<560;let pts=[],path='';
+  if(!vert){
+    const m=Math.max(60,W*.08),step=(W-2*m)/(n-1),hi=H*.34,lo=H*.66;
+    pts=stations.map((st,i)=>[m+i*step,i<2?lo:hi]);
+    const bx=pts[1][0],dy=lo-hi;
+    path=`M${pts[0][0]-m*.7},${lo} L${bx+step*.5-dy/2},${lo} L${bx+step*.5+dy/2},${hi} L${pts[n-1][0]+m*.7},${hi}`;
+  }else{
+    const t=40,b=H-40,step=(b-t)/(n-1),xa=40,xb=72;
+    pts=stations.map((st,i)=>[i<2?xa:xb,t+i*step]);
+    const by=pts[1][1]+step*.5,d=xb-xa;
+    path=`M${xa},${t-30} L${xa},${by-d/2} L${xb},${by+d/2} L${xb},${b+30}`;
+  }
+  const lw=vert?12:16,r=vert?15:20;
+  let o=`<path d="${path}" fill="none" stroke="var(--rule)" stroke-width="${lw+14}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<defs><linearGradient id="lg" ${vert?'x1="0" y1="0" x2="0" y2="1"':'x1="0" y1="0" x2="1" y2="0"'}><stop offset="0" stop-color="#e6261f"/><stop offset=".3" stop-color="#ffb400"/><stop offset=".55" stop-color="#0a5cff"/><stop offset=".8" stop-color="#00a05a"/></linearGradient></defs>`;
+  o+=`<path id="rt" d="${path}" fill="none" stroke="url(#lg)" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>{
+    const st=stations[i];
+    o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="var(--bg)" stroke="${st.c}" stroke-width="${vert?7:9}"/>`;
+    if(vert){
+      o+=`<text x="${p[0]+34}" y="${p[1]-2}" font-size="20" font-weight="800" fill="var(--ink)">${st.n}</text><text x="${p[0]+34}" y="${p[1]+20}" font-size="15" fill="var(--soft)">${st.s}</text>`;
+    }else{
+      const up=i>=2,y=up?p[1]-r-40:p[1]+r+34,anc=i===0?'start':i===n-1?'end':'middle',x=i===0?p[0]-r:i===n-1?p[0]+r:p[0];
+      o+=`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="${W<820?18:22}" font-weight="800" fill="var(--ink)">${st.n}</text><text x="${x}" y="${y+22}" text-anchor="${anc}" font-size="15" fill="var(--soft)">${st.s}</text>`;
+    }
+  });
+  const tw=vert?34:44,th=vert?18:22;
+  o+=`<g id="train"><rect x="${-tw/2}" y="${-th/2}" width="${tw}" height="${th}" rx="${th/2}" fill="var(--black)"/><circle cx="${tw/2-8}" cy="0" r="4" fill="var(--amber)"/>${still?'':`<animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion>`}</g>`;
+  s.innerHTML=o;
+  if(still){const t=s.querySelector('#train');t.setAttribute('transform',`translate(${(pts[2][0]+pts[3][0])/2},${(pts[2][1]+pts[3][1])/2})${vert?' rotate(90)':''}`);}
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>

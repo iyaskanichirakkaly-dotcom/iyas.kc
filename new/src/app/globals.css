@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0a0a0b;
+  --color-panel: #121214;
+  --color-line: #26262a;
+  --color-ink: #f2f2ef;
+  --color-soft: #a1a19c;
+  --color-dim: #6d6d69;
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-ink);
+  scroll-padding-top: 80px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #f2f2ef;
+  color: #0a0a0b;
+}
+
+:focus-visible {
+  outline: 2px solid #f2f2ef;
+  outline-offset: 3px;
+}
+
+.chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9d6 38%, #8e8e8a 52%, #e9e9e6 70%, #b7b7b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+/* headline line reveal (hero) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* static stand-in when WebGL is unavailable */
+.fallback-orb {
+  background:
+    radial-gradient(circle at 35% 30%, #ffffff 0%, #cfcfcb 18%, #5c5c59 46%, #151516 70%, transparent 71%),
+    radial-gradient(circle, transparent 58%, #8a8a86 59%, #e8e8e4 61%, #6a6a66 63%, transparent 64%);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
