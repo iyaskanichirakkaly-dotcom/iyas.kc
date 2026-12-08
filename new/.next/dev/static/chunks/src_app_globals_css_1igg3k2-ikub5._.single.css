@@ -630,6 +630,10 @@
     max-width: 60ch;
   }
 
+  .max-w-\[460px\] {
+    max-width: 460px;
+  }
+
   .max-w-\[1320px\] {
     max-width: 1320px;
   }
@@ -1366,6 +1370,10 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+
     .lg\:mt-0 {
       margin-top: 0;
     }

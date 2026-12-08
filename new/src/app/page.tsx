@@ -208,6 +208,15 @@ export default function Page() {
             <div data-reveal data-delay="0.1">
               <ContactForm />
             </div>
+            <div data-reveal data-delay="0.2" className="flex justify-end lg:col-span-2">
+              <Image
+                src="/images/storyline-layers.png"
+                alt="Storyline layers: seven scenes in one scroll, shown as an exploded view of the homepage"
+                width={751}
+                height={422}
+                className="w-full max-w-[460px] rounded-2xl border border-line"
+              />
+            </div>
           </div>
         </section>
       </main>
