@@ -1,540 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Batch Time Controller</title>
-
+<meta name="claude:search" content="A single-screen batch timer website. It shows only the batch running right now (9 AM to 12 PM, 12 PM to 3 PM or 3 PM to 6 PM) with a large countdown of the remaining time and a progress ring. Outside batch hours it counts down to the next batch. Like a class bell timer or shift countdown display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: #0b1120;
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 850px;
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-
-.logo {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: #b9f45c;
-}
-
-.live {
-    background: rgba(185,244,92,0.12);
-    color: #b9f45c;
-    padding: 9px 16px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.live::before {
-    content: "";
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: #b9f45c;
-    border-radius: 50%;
-    margin-right: 8px;
-}
-
-.card {
-    background: linear-gradient(145deg, #17243a, #111a2c);
-    border: 1px solid #29364b;
-    border-radius: 24px;
-    padding: 55px 35px;
-    text-align: center;
-    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
-}
-
-.label {
-    color: #91a1b8;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.batch-name {
-    font-size: clamp(35px, 8vw, 65px);
-    font-weight: 800;
-    margin-bottom: 15px;
-}
-
-.status {
-    display: inline-block;
-    padding: 9px 17px;
-    background: rgba(185,244,92,0.12);
-    color: #b9f45c;
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 30px;
-}
-
-.batch-time {
-    font-size: clamp(16px, 3vw, 21px);
-    color: #d1d9e6;
-    margin-bottom: 40px;
-}
-
-.countdown {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.time-box {
-    background: #0b1425;
-    border: 1px solid #2a3a51;
-    border-radius: 15px;
-    padding: 20px 12px;
-    width: 115px;
-}
-
-.time-box h2 {
-    font-size: clamp(30px, 6vw, 48px);
-    font-weight: 700;
-    color: #b9f45c;
-    font-variant-numeric: tabular-nums;
-}
-
-.time-box p {
-    font-size: 10px;
-    color: #91a1b8;
-    letter-spacing: 2px;
-    margin-top: 8px;
-}
-
-.remaining-label {
-    font-size: 11px;
-    color: #91a1b8;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.progress-container {
-    width: 100%;
-    height: 8px;
-    background: #29364b;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 30px;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #b9f45c;
-    border-radius: 20px;
-    transition: width 0.5s linear;
-}
-
-.progress-text {
-    color: #91a1b8;
-    font-size: 12px;
-    margin-top: 12px;
-}
-
-.footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: 22px;
-    flex-wrap: wrap;
-}
-
-.footer-box {
-    background: #17243a;
-    border: 1px solid #29364b;
-    padding: 20px;
-    border-radius: 15px;
-    flex: 1;
-    min-width: 180px;
-}
-
-.footer-box p {
-    font-size: 11px;
-    color: #91a1b8;
-    margin-bottom: 10px;
-    letter-spacing: 1px;
-}
-
-.footer-box h3 {
-    font-size: 17px;
-}
-
-.footer-box small {
-    display: block;
-    margin-top: 8px;
-    color: #b9f45c;
-}
-
-.date {
-    text-align: center;
-    color: #91a1b8;
-    font-size: 12px;
-    margin-top: 30px;
-}
-
-@media(max-width: 500px) {
-    .card {
-        padding: 40px 15px;
-    }
-
-    .countdown {
-        gap: 7px;
-    }
-
-    .time-box {
-        width: 31%;
-        padding: 16px 5px;
-    }
-
-    .time-box h2 {
-        font-size: 29px;
-    }
-
-    .time-box p {
-        font-size: 8px;
-    }
-
-    .header {
-        margin-bottom: 22px;
-    }
-}
+/* VOICE: calm, punctual, readable from across a room
+   IDEA: a classroom bell display — one batch, one countdown, nothing else
+   PICTURE: a large progress ring around the remaining time, coloured by the batch
+   COLOUR and TYPE: deep ink ground in both themes; batch colours orange, gold, coral; Sora numbers + Inter labels
+   LAYOUT: slim header, centred ring with batch name and time range, small test control at the bottom */
+:root{color-scheme:dark;--bg:#14161f;--ink:#f3f4f8;--mute:#a3a8b8;--line:#ffffff1f;--c:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:600 18px Sora,sans-serif}
+.logo i{width:26px;height:26px;border-radius:50%;border:4px solid var(--c);display:block}
+.clock{font:600 18px Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+</style>
+<header>
+  <div class="logo"><i></i>Batch Time Controller</div>
+  <div class="clock" id="clock">--:--</div>
+</header>
 
-    <div class="header">
-        <div class="logo">BATCH <span>CONTROL.</span></div>
-        <div class="live">LIVE SYSTEM</div>
+<style>
+main{flex:1;display:grid;place-items:center;padding:clamp(20px,4vw,48px) 16px;text-align:center}
+.lbl{color:var(--mute);font-size:15px}
+.name{font:800 clamp(30px,5vw,48px)/1.05 Sora,sans-serif;margin:6px 0 4px}
+.range{font:600 clamp(18px,2.4vw,22px) Sora,sans-serif;color:var(--c);white-space:nowrap}
+.ring{position:relative;width:min(78vw,420px);aspect-ratio:1;margin:clamp(20px,3vw,32px) auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.bg{stroke:var(--line)}
+.fg{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset .8s ease,stroke .4s}
+.in{position:absolute;inset:0;display:grid;place-content:center}
+.left{font:800 clamp(48px,11vw,92px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.in .lbl{margin-top:10px}
+.warn{display:inline-block;padding:10px 18px;border-radius:99px;background:#e8453c;color:#fff;font-weight:600;visibility:hidden}
+.warn.on{visibility:visible}
+</style>
+<main>
+  <div>
+    <div class="lbl" id="status">Now running</div>
+    <div class="name" id="name">—</div>
+    <div class="range" id="range"></div>
+    <div class="ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="arc" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+      <div class="in"><div class="left" id="left" role="timer" aria-live="off">--:--:--</div><div class="lbl" id="leftLbl">remaining</div></div>
     </div>
+    <div class="warn" id="warn">Less than 10 minutes left</div>
+  </div>
+</main>
 
-    <div class="card">
-
-        <p class="label" id="mainLabel">CURRENT ACTIVE BATCH</p>
-
-        <h1 class="batch-name" id="batchName">BATCH 01</h1>
-
-        <div class="status" id="status">SESSION IN PROGRESS</div>
-
-        <p class="batch-time" id="batchTime">
-            09:00 AM — 12:00 PM
-        </p>
-
-        <p class="remaining-label" id="timerLabel">
-            TIME REMAINING
-        </p>
-
-        <div class="countdown" id="countdown">
-
-            <div class="time-box">
-                <h2 id="hours">00</h2>
-                <p>HOURS</p>
-            </div>
-
-            <div class="time-box">
-                <h2 id="minutes">00</h2>
-                <p>MINUTES</p>
-            </div>
-
-            <div class="time-box">
-                <h2 id="seconds">00</h2>
-                <p>SECONDS</p>
-            </div>
-
-        </div>
-
-        <div class="progress-container" id="progressContainer">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-
-        <p class="progress-text" id="progressText">
-            0% SESSION COMPLETED
-        </p>
-
-    </div>
-
-    <div class="footer">
-
-        <div class="footer-box">
-            <p>NEXT BATCH</p>
-            <h3 id="nextBatch">BATCH 02</h3>
-            <small id="nextTime">12:00 PM — 03:00 PM</small>
-        </div>
-
-        <div class="footer-box">
-            <p>CURRENT TIME (IST)</p>
-            <h3 id="currentTime">00:00:00 AM</h3>
-            <small id="currentDate">Loading date...</small>
-        </div>
-
-    </div>
-
-    <div class="date">
-        BATCH TIME CONTROLLER · AUTOMATED SCHEDULE
-    </div>
-
-</div>
+<style>
+footer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;padding:14px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer input[type=range]{width:min(260px,60vw);height:44px;accent-color:var(--c)}
+footer button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+footer button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<footer>
+  <label for="sim">Test another time</label>
+  <input type="range" id="sim" min="480" max="1140" step="5" value="600">
+  <button id="liveBtn" aria-pressed="true">Live</button>
+  <span id="simOut"></span>
+</footer>
 
 <script>
-
-// All times use Indian Standard Time
-const TIME_ZONE = "Asia/Kolkata";
-
-const batches = [
-    {
-        name: "BATCH 01",
-        start: 9,
-        end: 12,
-        time: "09:00 AM — 12:00 PM"
-    },
-    {
-        name: "BATCH 02",
-        start: 12,
-        end: 15,
-        time: "12:00 PM — 03:00 PM"
-    },
-    {
-        name: "BATCH 03",
-        start: 15,
-        end: 18,
-        time: "03:00 PM — 06:00 PM"
-    }
+{
+const B=[
+ {n:'Batch 1',s:540,e:720,c:'#ff7a1a'},
+ {n:'Batch 2',s:720,e:900,c:'#e9a800'},
+ {n:'Batch 3',s:900,e:1080,c:'#e8453c'}
 ];
+const $=id=>document.getElementById(id);
+let live=true,sim=600;
+const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mi=Math.floor(m%60);const ap=h<12?'AM':'PM';h=h%12||12;return h+(mi?':'+String(mi).padStart(2,'0'):'')+' '+ap};
+const hms=s=>{s=Math.max(0,Math.round(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
 
-// Day bounds come from the schedule, so editing `batches` is enough
-const DAY_START = batches[0].start;
-const DAY_END = batches[batches.length - 1].end;
-
-const $ = id => document.getElementById(id);
-
-function getISTTime() {
-
-    const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: TIME_ZONE,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hourCycle: "h23"
-    }).formatToParts(new Date());
-
-    const result = {};
-
-    parts.forEach(part => {
-        result[part.type] = Number(part.value);
-    });
-
-    return {
-        hour: result.hour,
-        minute: result.minute,
-        second: result.second
-    };
+function tick(){
+  const d=new Date();
+  const secs=live?d.getHours()*3600+d.getMinutes()*60+d.getSeconds():sim*60;
+  const m=secs/60;
+  $('clock').textContent=live?d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'}):'Test: '+fmt(sim);
+  const b=B.find(x=>m>=x.s&&m<x.e);
+  const root=document.documentElement;
+  if(b){
+    const left=b.e*60-secs,pct=(secs-b.s*60)/((b.e-b.s)*60)*100;
+    root.style.setProperty('--c',b.c);
+    $('status').textContent='Now running';
+    $('name').textContent=b.n;
+    $('range').textContent=fmt(b.s)+' – '+fmt(b.e);
+    $('left').textContent=hms(left);
+    $('leftLbl').textContent='remaining';
+    $('arc').style.strokeDashoffset=pct;
+    $('warn').classList.toggle('on',left<=600);
+  }else{
+    const nx=B.find(x=>x.s>m)||B[0];
+    let wait=nx.s*60-secs;if(wait<0)wait+=86400;
+    root.style.setProperty('--c','#6b7184');
+    $('status').textContent='No batch running';
+    $('name').textContent=nx.n+' starts next';
+    $('range').textContent=fmt(nx.s)+' – '+fmt(nx.e);
+    $('left').textContent=hms(wait);
+    $('leftLbl').textContent='until it starts';
+    $('arc').style.strokeDashoffset=100;
+    $('warn').classList.remove('on');
+  }
+  $('simOut').textContent=live?'':fmt(sim);
 }
-
-function formatNumber(value) {
-    return String(value).padStart(2, "0");
+$('sim').addEventListener('input',e=>{sim=+e.target.value;live=false;$('liveBtn').setAttribute('aria-pressed','false');tick()});
+$('liveBtn').addEventListener('click',()=>{live=true;$('liveBtn').setAttribute('aria-pressed','true');tick()});
+tick();setInterval(tick,1000);
 }
-
-function formatTime(hour) {
-    const suffix = hour >= 12 ? "PM" : "AM";
-    const h = hour % 12 || 12;
-    return formatNumber(h) + ":00 " + suffix;
-}
-
-function setCountdown(totalSeconds) {
-    $("hours").textContent = formatNumber(Math.floor(totalSeconds / 3600));
-    $("minutes").textContent = formatNumber(Math.floor((totalSeconds % 3600) / 60));
-    $("seconds").textContent = formatNumber(totalSeconds % 60);
-}
-
-function updateClock() {
-
-    const now = new Date();
-    const time = getISTTime();
-
-    const hour = time.hour;
-    const minute = time.minute;
-    const second = time.second;
-
-    const currentSeconds = hour * 3600 + minute * 60 + second;
-
-    // Current time display
-    const suffix = hour >= 12 ? "PM" : "AM";
-    const displayHour = hour % 12 || 12;
-
-    $("currentTime").textContent =
-        formatNumber(displayHour) + ":" +
-        formatNumber(minute) + ":" +
-        formatNumber(second) + " " + suffix;
-
-    $("currentDate").textContent =
-        new Intl.DateTimeFormat("en-IN", {
-            timeZone: TIME_ZONE,
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        }).format(now);
-
-    // Before first batch
-    if (hour < DAY_START) {
-        showUpcoming(currentSeconds);
-        return;
-    }
-
-    // After all batches
-    if (hour >= DAY_END) {
-        showCompleted();
-        return;
-    }
-
-    // Find active batch
-    const activeIndex = batches.findIndex(batch =>
-        hour >= batch.start && hour < batch.end
-    );
-
-    // Gap between batches (only possible if the schedule has breaks)
-    if (activeIndex === -1) {
-        showBreak(hour, currentSeconds);
-        return;
-    }
-
-    const batch = batches[activeIndex];
-
-    const startSeconds = batch.start * 3600;
-    const endSeconds = batch.end * 3600;
-
-    const totalSeconds = endSeconds - startSeconds;
-    const remainingSeconds = endSeconds - currentSeconds;
-    const elapsedSeconds = currentSeconds - startSeconds;
-
-    $("mainLabel").textContent = "CURRENT ACTIVE BATCH";
-    $("batchName").textContent = batch.name;
-    $("batchTime").textContent = batch.time;
-    $("status").textContent = "SESSION IN PROGRESS";
-    $("timerLabel").textContent = "TIME REMAINING";
-
-    setCountdown(remainingSeconds);
-
-    const progress = (elapsedSeconds / totalSeconds) * 100;
-
-    $("progressBar").style.width = progress + "%";
-    $("progressText").textContent =
-        Math.floor(progress) + "% SESSION COMPLETED";
-
-    $("progressContainer").style.display = "block";
-
-    // Next batch information
-    if (activeIndex < batches.length - 1) {
-        const next = batches[activeIndex + 1];
-
-        $("nextBatch").textContent = next.name;
-        $("nextTime").textContent = next.time;
-    } else {
-        $("nextBatch").textContent = "ALL BATCHES";
-        $("nextTime").textContent = "Schedule completed today";
-    }
-}
-
-function showUpcoming(currentSeconds) {
-
-    const first = batches[0];
-
-    $("mainLabel").textContent = "UPCOMING SESSION";
-    $("batchName").textContent = first.name;
-    $("batchTime").textContent = first.time;
-    $("status").textContent = "STARTING SOON";
-    $("timerLabel").textContent = "TIME UNTIL START";
-
-    setCountdown(DAY_START * 3600 - currentSeconds);
-
-    $("progressBar").style.width = "0%";
-    $("progressText").textContent = "SESSION NOT STARTED";
-    $("progressContainer").style.display = "none";
-
-    $("nextBatch").textContent = first.name;
-    $("nextTime").textContent = first.time;
-}
-
-function showBreak(hour, currentSeconds) {
-
-    const next = batches.find(batch => batch.start > hour);
-
-    $("mainLabel").textContent = "BREAK";
-    $("batchName").textContent = next.name;
-    $("batchTime").textContent = next.time;
-    $("status").textContent = "STARTING SOON";
-    $("timerLabel").textContent = "TIME UNTIL START";
-
-    setCountdown(next.start * 3600 - currentSeconds);
-
-    $("progressBar").style.width = "0%";
-    $("progressText").textContent = "SESSION NOT STARTED";
-    $("progressContainer").style.display = "none";
-
-    $("nextBatch").textContent = next.name;
-    $("nextTime").textContent = next.time;
-}
-
-function showCompleted() {
-
-    $("mainLabel").textContent = "TODAY'S SCHEDULE";
-    $("batchName").textContent = "ALL DONE!";
-    $("batchTime").textContent = formatTime(DAY_START) + " — " + formatTime(DAY_END);
-    $("status").textContent = "ALL BATCHES COMPLETED";
-    $("timerLabel").textContent = "SEE YOU TOMORROW";
-
-    setCountdown(0);
-
-    $("progressBar").style.width = "100%";
-    $("progressText").textContent = "100% SCHEDULE COMPLETED";
-    $("progressContainer").style.display = "block";
-
-    $("nextBatch").textContent = batches[0].name;
-    $("nextTime").textContent = "Tomorrow · " + formatTime(DAY_START);
-}
-
-// Update using actual current time
-updateClock();
-setInterval(updateClock, 1000);
-
 </script>
-
 </body>
 </html>
